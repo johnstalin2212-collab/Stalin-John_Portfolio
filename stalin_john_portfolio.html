@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stalin John — Senior Project Program Manager &amp; Solution Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.1);
+      --accent-2: #0ea5e9;
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #070d19;
+      --surface: #0f172a;
+      --surface-2: #162238;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.35rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .actions {
+      display: flex;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.45rem 0.78rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero { padding: 3.5rem 0 2.5rem; }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.75rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--success));
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 2.25rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .profile-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-frame {
+      width: 240px;
+      height: 240px;
+      padding: 6px;
+      border-radius: 50% 50% 50% 18%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--success));
+      box-shadow: var(--shadow);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50% 50% 50% 16%;
+      display: block;
+      border: 4px solid var(--surface);
+      background: var(--surface-2);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.55rem;
+    }
+
+    .role-line {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      text-decoration: none;
+      padding: 0.72rem 1.25rem;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.72rem 1.15rem;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+    }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+
+    .kpi-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    section { padding: 2.5rem 0; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .sec-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sec-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .demo-card h3 { font-size: 1.22rem; margin-bottom: 0.4rem; }
+    .demo-card p { color: var(--muted); font-size: 0.92rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+    .tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.24rem 0.6rem;
+      border-radius: 7px;
+      color: var(--muted);
+    }
+
+    .demo-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+    .btn-demo {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.6rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .exp-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
+    .exp-title { font-size: 1.08rem; font-weight: 700; }
+    .exp-org { color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+    .exp-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 0.25rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+
+    ul.bullets { padding-left: 1.15rem; color: var(--muted); font-size: 0.92rem; }
+    ul.bullets li { margin-bottom: 0.4rem; }
+    ul.bullets strong { color: var(--text); }
+
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      gap: 1rem;
+    }
+    .cert-row:last-child { border-bottom: none; }
+
+    footer {
+      margin-top: 3rem;
+      padding: 2.25rem 0;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--surface);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-top, .demos-grid, .grid-2 { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .profile-wrap { order: -1; }
+      .nav-links { display: none; }
+      .hero-card { padding: 1.75rem; }
+    }
+
+    @media print {
+      .topbar, .actions, .tabs, .toast { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .demo-card, .hero-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">SJ</span>
+        <span>Stalin John</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#demos">Live Demos</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+      </ul>
+      <div class="actions">
+        <button class="icon-btn" id="copyEmailBtn" type="button">Copy Email</button>
+        <button class="icon-btn" id="printBtn" type="button">Print / PDF</button>
+        <button class="icon-btn" id="themeBtn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="pill">8+ Years &middot; Banking &middot; Supply Chain &middot; AI Solutions</div>
+            <h1>Stalin John</h1>
+            <div class="role-line">Senior Project Program Management Professional | PMO Lead | Product Delivery &amp; Solutions Engineer</div>
+            <p class="lead">
+              Solution-oriented delivery lead bridging business strategy and technical execution across banking, supply chain, and industrial domains. Proven track record in discovery workshops, roadmap and release planning, requirements engineering, Agile delivery, and AI-enabled solution design.
+            </p>
+            <div class="cta-row">
+              <a class="btn-primary" href="#demos">View Live AI Demos &rarr;</a>
+              <a class="btn-secondary" href="https://www.linkedin.com/in/stalin-john-ba8b70139/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn-secondary" href="mailto:johnstalin2212@gmail.com">johnstalin2212@gmail.com</a>
+            </div>
+          </div>
+          <div class="profile-wrap">
+            <div class="profile-frame">
+              <img src="Profile Pic 2.jpg" alt="Stalin John Profile Photo" />
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-num">95%</div>
+            <div class="kpi-label">On-time project completion</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num">21%</div>
+            <div class="kpi-label">Fewer KYC/AML compliance issues</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num">&#8377;500+ Cr</div>
+            <div class="kpi-label">Banking lending decisions supported</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num">32% ROI</div>
+            <div class="kpi-label">Projected Agentic Inventory ROI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Solution Engineering</div>
+          <h2 class="sec-title">Live Interactive AI Demos</h2>
+        </div>
+      </div>
+      <div class="demos-grid">
+        <article class="demo-card">
+          <div>
+            <div class="live-badge"><span class="live-dot"></span> Google AI Studio &middot; Demo 1</div>
+            <h3>Agentic Inventory Intelligence</h3>
+            <p>Interactive AI prototype demonstrating demand forecasting, supply planning, material movement optimization, and multi-agent AI execution.</p>
+            <div class="tags">
+              <span class="tag">Google AI Studio</span>
+              <span class="tag">Multi-Agent AI</span>
+              <span class="tag">Inventory Optimization</span>
+              <span class="tag">Supply Chain</span>
+            </div>
+          </div>
+          <div class="demo-actions">
+            <a class="btn-demo" href="https://ai.studio/apps/40658709-87f9-4fb6-bc5b-7585428fd982" target="_blank" rel="noopener noreferrer">Launch Demo &nearr;</a>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div>
+            <div class="live-badge"><span class="live-dot"></span> Google AI Studio &middot; Demo 2</div>
+            <h3>Process Mining with Pathwright</h3>
+            <p>Interactive prototype showcasing KYC/AML operational transformation, automated bottleneck discovery, and compliance workflow mapping.</p>
+            <div class="tags">
+              <span class="tag">Google AI Studio</span>
+              <span class="tag">Pathwright</span>
+              <span class="tag">Process Mining</span>
+              <span class="tag">KYC / AML</span>
+            </div>
+          </div>
+          <div class="demo-actions">
+            <a class="btn-demo" href="https://ai.studio/apps/15f83ea8-4186-42e8-a9a9-041610ea8ca5" target="_blank" rel="noopener noreferrer">Launch Demo &nearr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Career History</div>
+          <h2 class="sec-title">Professional Experience</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter experience">
+          <button class="tab-btn active" data-filter="all" type="button">All (3)</button>
+          <button class="tab-btn" data-filter="banking" type="button">Banking &amp; PMO</button>
+          <button class="tab-btn" data-filter="industrial" type="button">Industrial &amp; Analytics</button>
+        </div>
+      </div>
+
+      <div class="exp-list">
+        <article class="card" data-domain="banking">
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Senior Project Program Management Professional</div>
+              <div class="exp-org">NTT DATA, Inc.</div>
+            </div>
+            <div class="exp-period">Remote &middot; Feb 2024 &ndash; Present</div>
+          </div>
+          <ul class="bullets">
+            <li>Led executive discovery and stakeholder workshops with banking leadership to define product vision, scope, success criteria, and operational requirements for Know Your Customer (KYC) and Anti-Money Laundering (AML) transformation, improving stakeholder alignment by <strong>30%</strong>.</li>
+            <li>Executed As-Is/To-Be process mining assessments to identify compliance bottlenecks and redesign workflows, reducing compliance issues by <strong>21%</strong>.</li>
+            <li>Translated complex business requirements into actionable functional and technical specifications in collaboration with product, design, and engineering teams, accelerating project delivery speed by <strong>15%</strong>.</li>
+            <li>Managed delivery roadmaps, milestones, dependencies, and change requests across cross-functional teams, achieving <strong>95% on-time project completion</strong>.</li>
+            <li>Standardized PMO governance, process workflows, and reporting in Confluence and Microsoft Visio, improving audit readiness and documentation accessibility by <strong>~40%</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="card" data-domain="banking">
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Technical Business Consultant</div>
+              <div class="exp-org">Industrial and Technical Consultancy Organization of Tamil Nadu Limited</div>
+            </div>
+            <div class="exp-period">Onsite &middot; Jan 2020 &ndash; Nov 2023</div>
+          </div>
+          <ul class="bullets">
+            <li>Managed <strong>25+</strong> Techno-Economic Viability (TEV) assessments and investment risk analyses for banking clients, coordinating cross-functional stakeholders and presenting strategic recommendations to senior credit committees.</li>
+            <li>Supported lending decisions exceeding <strong>&#8377;500 Cr</strong> through comprehensive analysis of market dynamics, supply-demand trends, financial feasibility, and investment risks.</li>
+            <li>Partnered with cross-functional stakeholders to identify business and financial risks, evaluate investment alternatives, and recommend risk mitigation strategies to enable informed credit and investment decisions.</li>
+          </ul>
+        </article>
+
+        <article class="card" data-domain="industrial">
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Maintenance Planning Engineer</div>
+              <div class="exp-org">Chennai Petroleum Corporation Ltd (CPCL) Refinery</div>
+            </div>
+            <div class="exp-period">Onsite &middot; Nov 2018 &ndash; Jan 2020</div>
+          </div>
+          <ul class="bullets">
+            <li>Increased operational efficiency by <strong>30%</strong> through analytics-driven preventive maintenance planning, significantly reducing unplanned downtime.</li>
+            <li>Directed shutdown maintenance operations across four refinery blocks, achieving <strong>zero safety deviations</strong> and <strong>100% on-time completion</strong> of scheduled tasks.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Case Studies</div>
+          <h2 class="sec-title">Key Projects Handled</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3 style="margin-bottom:0.6rem;">Agentic Inventory Intelligence Application</h3>
+          <ul class="bullets">
+            <li>Identified inventory challenges across demand forecasting, supply planning, and material movement, defining <strong>3 AI-driven use cases</strong> and translating business needs into <strong>8+ functional and AI/ML solution requirements</strong>.</li>
+            <li>Coordinated business, product, data, and engineering teams to define workflows, data inputs, AI agent capabilities, KPIs, and solution validation criteria.</li>
+            <li>Built the business case and 6-month implementation roadmap, projecting a <strong>$190K investment</strong>, <strong>$250K annual benefits</strong>, <strong>32% ROI</strong>, and <strong>~9-month payback period</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 style="margin-bottom:0.6rem;">BI Server Migration &ndash; Enterprise Data Migration &amp; Governance</h3>
+          <ul class="bullets">
+            <li>Coordinated Business Intelligence (BI) server migration across <strong>50+ databases</strong>, aligning business continuity requirements with technical infrastructure dependencies and timelines.</li>
+            <li>Authored a Requirements Traceability Matrix (RTM) and established change-control and impact-assessment workflows to manage scope changes, achieving <strong>zero business downtime</strong> and <strong>100% data integrity</strong>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Capabilities</div>
+          <h2 class="sec-title">Core Competencies</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:0.65rem;">Discovery &amp; Product Strategy</h3>
+          <div class="tags">
+            <span class="tag">Product Roadmaps</span><span class="tag">Release Planning</span>
+            <span class="tag">Executive Discovery Workshops</span><span class="tag">Use Case Definition</span>
+            <span class="tag">Business Case Development</span><span class="tag">Value Realization</span>
+            <span class="tag">Stakeholder Alignment</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:0.65rem;">Requirements &amp; Analysis</h3>
+          <div class="tags">
+            <span class="tag">Requirements Elicitation</span><span class="tag">BRD</span>
+            <span class="tag">Epics &amp; User Stories</span><span class="tag">Acceptance Criteria</span>
+            <span class="tag">RTM</span><span class="tag">As-Is/To-Be Analysis</span>
+            <span class="tag">Process Mining</span><span class="tag">Gap Analysis</span>
+            <span class="tag">UAT Coordination</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:0.65rem;">Delivery &amp; Governance</h3>
+          <div class="tags">
+            <span class="tag">Backlog Prioritization</span><span class="tag">Sprint &amp; Release Execution</span>
+            <span class="tag">Change Control</span><span class="tag">Risk &amp; Dependency Management</span>
+            <span class="tag">PMO Governance</span><span class="tag">Agile</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:0.65rem;">Tools &amp; Technologies</h3>
+          <div class="tags">
+            <span class="tag">ServiceNow</span><span class="tag">Jira</span><span class="tag">Confluence</span>
+            <span class="tag">Microsoft Visio</span><span class="tag">Power BI</span><span class="tag">Microsoft Office</span>
+            <span class="tag">Claude</span><span class="tag">Google AI Studio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Credentials</div>
+          <h2 class="sec-title">Education &amp; Certifications</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:0.5rem;">Education</h3>
+          <div style="font-weight:700;">Sri Muthukumaran Institute of Technology</div>
+          <div style="color:var(--muted);font-size:0.92rem;">B.E. in Mechanical Engineering &middot; GPA: 7.61</div>
+          <div class="exp-period" style="display:inline-block;margin-top:0.55rem;">Jul 2014 &ndash; May 2018</div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:0.35rem;">Certifications</h3>
+          <div class="cert-row">
+            <div><div style="font-weight:600;">Google AI Professional</div><div style="color:var(--muted);font-size:0.84rem;">Google AI</div></div>
+            <span class="exp-period">Dec 2026</span>
+          </div>
+          <div class="cert-row">
+            <div><div style="font-weight:600;">Consultative Solutions Practitioner</div><div style="color:var(--muted);font-size:0.84rem;">OpenAI</div></div>
+            <span class="exp-period">Jul 2026</span>
+          </div>
+          <div class="cert-row">
+            <div><div style="font-weight:600;">Aha! Product Management Professional Certificate</div><div style="color:var(--muted);font-size:0.84rem;">LinkedIn Learning</div></div>
+            <span class="exp-period">Aug 2025</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Stalin John</strong> &middot; <span style="color:var(--muted);font-size:0.9rem;">+91 7448944796 &middot; johnstalin2212@gmail.com</span>
+      </div>
+      <div class="actions">
+        <a class="btn-secondary" href="https://www.linkedin.com/in/stalin-john-ba8b70139/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+        <a class="btn-demo" href="mailto:johnstalin2212@gmail.com">Get in Touch</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Email copied to clipboard</div>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "Dark Mode" : "Light Mode";
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    const toast = document.getElementById("toast");
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("johnstalin2212@gmail.com");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      } catch (_) {}
+    });
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const expCards = document.querySelectorAll(".exp-list .card");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        expCards.forEach((card) => {
+          card.style.display = (filter === "all" || card.dataset.domain === filter) ? "" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
